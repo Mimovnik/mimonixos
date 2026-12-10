@@ -14,6 +14,9 @@
       ".agents/skills/review-quality" = {
         source = ./skills/review-quality;
       };
+      ".agents/skills/handle-review-comments" = {
+        source = ./skills/handle-review-comments;
+      };
       ".agents/skills/landscape" = {
         source = ./skills/landscape;
       };
