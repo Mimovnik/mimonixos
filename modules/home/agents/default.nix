@@ -20,12 +20,19 @@
       ".agents/skills/landscape" = {
         source = ./skills/landscape;
       };
+
+      ".claude/CLAUDE.md".source = ./human-in-the-loop-mode.md;
+      ".claude/skills/review-risks".source = ./skills/review-risks;
+      ".claude/skills/review-quality".source = ./skills/review-quality;
+      ".claude/skills/handle-review-comments".source = ./skills/handle-review-comments;
+      ".claude/skills/landscape".source = ./skills/landscape;
     };
 
     home.packages = [
       systemConfig.packages.codex
       pkgs.bubblewrap
       pkgs.mcp-nixos
+      pkgs.claude-code
     ];
   };
 
