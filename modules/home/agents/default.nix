@@ -17,6 +17,7 @@
       ".agents/skills/handle-review-comments" = {
         source = ./skills/handle-review-comments;
       };
+      ".agents/skills/load-review".source = ./skills/load-review;
       ".agents/skills/landscape" = {
         source = ./skills/landscape;
       };
@@ -25,6 +26,7 @@
       ".claude/skills/review-risks".source = ./skills/review-risks;
       ".claude/skills/review-quality".source = ./skills/review-quality;
       ".claude/skills/handle-review-comments".source = ./skills/handle-review-comments;
+      ".claude/skills/load-review".source = ./skills/load-review;
       ".claude/skills/landscape".source = ./skills/landscape;
     };
 
