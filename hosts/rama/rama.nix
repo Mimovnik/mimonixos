@@ -1,0 +1,80 @@
+{
+  inputs,
+  self,
+  withSystem,
+  ...
+}: let
+  hostname = "rama";
+  system = "x86_64-linux";
+  username = "mimovnik";
+in {
+  flake.nixosConfigurations.${hostname} = inputs.nixpkgs.lib.nixosSystem {
+    specialArgs = {
+      inherit system hostname username;
+    };
+
+    modules = [
+      self.nixosModules.systemLinuxBase
+      self.nixosModules.systemBoot
+      self.nixosModules.systemDesktopNiri
+      self.nixosModules.systemCommonHostnames
+      self.nixosModules.systemSteam
+      self.nixosModules.systemBinfmt
+      self.nixosModules.systemCommonMouseAccel
+
+      inputs.nixos-hardware.nixosModules.framework-intel-core-ultra-series3
+
+      ./_hardware-configuration.nix
+      ./_disko-config.nix
+      ./_zfs.nix
+
+      inputs.disko.nixosModules.disko
+
+      {
+        hardware.enableRedistributableFirmware = true;
+
+        defaults.niri = {
+          enable = true;
+
+          workspaces = {
+            "1".output = "eDP-1";
+            "2".output = "eDP-1";
+            "3".output = "eDP-1";
+            "4".output = "eDP-1";
+            "5".output = "eDP-1";
+          };
+
+          kanshi.profiles.rama = {
+            config = ''
+              output "eDP-1" {
+                  enable
+                  position 0,0
+                  scale 1
+              }
+            '';
+          };
+        };
+      }
+    ];
+  };
+
+  flake.homeConfigurations."${username}@${hostname}" = inputs.home-manager.lib.homeManagerConfiguration {
+    pkgs = withSystem system ({pkgs, ...}: pkgs);
+
+    extraSpecialArgs = {
+      inherit system username;
+    };
+
+    modules = [
+      inputs.nixvim.homeModules.nixvim
+      inputs.nix-index-database.homeModules.default
+
+      self.homeModules.homeBase
+      self.homeModules.homeShell
+      self.homeModules.homeNixvim
+      self.homeModules.homePrograms
+      self.homeModules.homeAgents
+      self.homeModules.homeDesktopApps
+    ];
+  };
+}
