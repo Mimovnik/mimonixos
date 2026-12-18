@@ -32,6 +32,8 @@ in {
 
       {
         hardware.enableRedistributableFirmware = true;
+        networking.networkmanager.wifi.powersave = false;
+        services.tlp.settings.WIFI_PWR_ON_BAT = "off";
         services.upower.enable = true;
         security.pam.services.sudo.fprintAuth = false;
 
