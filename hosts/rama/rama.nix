@@ -33,6 +33,7 @@ in {
       {
         hardware.enableRedistributableFirmware = true;
         services.upower.enable = true;
+        security.pam.services.sudo.fprintAuth = false;
 
         defaults.niri = {
           enable = true;

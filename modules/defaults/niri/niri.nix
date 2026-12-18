@@ -236,6 +236,10 @@
       # , noctalia-shell ipc call state all | jq .settings > noctalia-settings.json
       settings = lib.fromJSON (lib.readFile ./noctalia-settings.json);
       colors = lib.fromJSON (lib.readFile ./noctalia-colors.json);
+      preInstalledPlugins.polkit-agent = {
+        src = "${inputs.noctalia-plugins}/polkit-agent";
+        sourceUrl = "https://github.com/noctalia-dev/noctalia-plugins";
+      };
       preInstalledPlugins.timer = {
         src = "${inputs.noctalia-plugins}/timer";
         sourceUrl = "https://github.com/noctalia-dev/noctalia-plugins";
