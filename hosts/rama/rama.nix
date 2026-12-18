@@ -32,6 +32,7 @@ in {
 
       {
         hardware.enableRedistributableFirmware = true;
+        networking.networkmanager.wifi.powersave = false;
         services.upower.enable = true;
         security.pam.services.sudo.fprintAuth = false;
 
