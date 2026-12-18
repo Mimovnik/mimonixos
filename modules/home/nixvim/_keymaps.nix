@@ -268,15 +268,6 @@
 
     {
       mode = "n";
-      key = "<leader>ug";
-      action = "<cmd>Copilot panel<cr>";
-      options = {
-        desc = "Open copilot panel";
-      };
-    }
-
-    {
-      mode = "n";
       key = "<leader>y";
       action = "<cmd>Yazi<cr>";
       options = {

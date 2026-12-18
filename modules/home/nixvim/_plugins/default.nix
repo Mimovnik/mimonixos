@@ -2,7 +2,6 @@
   imports = [
     ./cmp.nix
     ./conform-nvim.nix
-    ./copilot.nix
     ./git-conflict.nix
     ./lsp.nix
     ./lspsaga.nix
