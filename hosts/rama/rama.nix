@@ -32,6 +32,7 @@ in {
 
       {
         hardware.enableRedistributableFirmware = true;
+        services.upower.enable = true;
 
         defaults.niri = {
           enable = true;
