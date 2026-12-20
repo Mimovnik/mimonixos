@@ -53,7 +53,7 @@ in {
               output "eDP-1" {
                   enable
                   position 0,0
-                  scale 1.75
+                  scale 1.875
               }
             '';
           };
