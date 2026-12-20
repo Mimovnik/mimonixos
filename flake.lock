@@ -259,7 +259,7 @@
         "type": "github"
       }
     },
-    "nixpkgs-codex": {
+    "nixpkgs-latest": {
       "locked": {
         "lastModified": 1797333387,
         "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
@@ -378,7 +378,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-codex": "nixpkgs-codex",
+        "nixpkgs-latest": "nixpkgs-latest",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
         "noctalia-plugins": "noctalia-plugins",

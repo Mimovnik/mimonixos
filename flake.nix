@@ -21,7 +21,7 @@
 
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    nixpkgs-codex.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-latest.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";

@@ -10,13 +10,14 @@
     };
   })
 
-  # Codex can be updated independently of the shared unstable packages.
+  # Apps to be updated independently of the shared unstable packages.
   (_final: prev: {
     inherit
-      (import inputs.nixpkgs-codex {
+      (import inputs.nixpkgs-latest {
         inherit (prev.stdenv.hostPlatform) system;
         config.allowUnfree = true;
       })
+      claude-code
       codex
       ;
   })
