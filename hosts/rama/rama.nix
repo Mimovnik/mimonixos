@@ -48,6 +48,20 @@ in {
             "5".output = "eDP-1";
           };
 
+          extraConfig = ''
+            output "eDP-1" {
+                scale 1.875
+                variable-refresh-rate on-demand=true
+            }
+
+            window-rule {
+                match app-id=r#"^steam_app_[0-9]+$"#
+                match app-id=r#"(?i)^factorio$"#
+                match title=r#"^Factorio$"#
+                variable-refresh-rate true
+            }
+          '';
+
           kanshi.profiles.rama = {
             config = ''
               output "eDP-1" {
