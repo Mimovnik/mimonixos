@@ -19,10 +19,10 @@ niri_overview_type_to_launch_enabled = true
 launcher_placement = "floating"
 launcher_position = "center"
 control_center_placement = "attached"
-session_placement = "floating"
-session_position = "center"
+session_placement = "attached"
+session_position = "top_right"
 open_near_click_control_center = true
-open_near_click_session = true
+open_near_click_session = false
 
 [shell.launcher]
 category_icons_only = true
@@ -39,7 +39,7 @@ border_width = 0.0
 padding = 2
 widget_spacing = 4
 capsule = true
-start = ["launcher", "workspaces", "media"]
+start = ["launcher", "workspaces", "media", "bar"]
 center = ["clock"]
 end = [
   "tray",
@@ -49,7 +49,7 @@ end = [
   "battery",
   "volume",
   "group:g1",
-  "control-center",
+  "session",
 ]
 margin_ends = 0
 
@@ -86,6 +86,11 @@ max_length = 145
 title_scroll = "on_hover"
 show_progress = true
 
+[widget.bar]
+color = "primary"
+show_idle_on_horizontal = false
+type = "noctalia/timer:bar"
+
 [widget.clock]
 font_family = "Noto Sans Mono"
 format = "{:%H:%M:%S}"
@@ -107,6 +112,9 @@ show_label = true
 
 [widget.control-center]
 glyph = "adjustments"
+
+[widget.session]
+color = "primary"
 
 [system.monitor]
 enabled = true
@@ -179,7 +187,8 @@ tint_intensity = 0.0
 blurred_desktop = true
 
 [shell.session]
-grid = false
+grid = true
+grid_columns = 1
 show_shortcuts = true
 actions = [
   { action = "shutdown", shortcut = "1", countdown_seconds = 10 },
@@ -196,7 +205,7 @@ warning_threshold = 15
 warning_threshold = 10
 
 [control_center]
-hidden_tabs = ["media", "weather", "calendar", "notifications", "screen-time"]
+hidden_tabs = []
 sidebar = "full"
 sidebar_section = "none"
 width = 600
@@ -206,6 +215,9 @@ shortcuts = [
   { type = "nightlight" },
   { type = "notification" },
 ]
+
+[control_center.media]
+show_visualizer = false
 
 [idle]
 behavior_order = ["lock", "screen-off", "lock-and-suspend"]
@@ -233,6 +245,7 @@ widget_order = [
   "lockscreen-login-box@eDP-1",
   "lockscreen-widget-0000000000000001",
   "lockscreen-widget-0000000000000002",
+  "lockscreen-login-box@DP-1",
 ]
 
 [lockscreen_widgets.grid]
@@ -295,5 +308,35 @@ type = "media_player"
 [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
 hide_when_no_media = true
 
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+box_height = 196.0
+box_width = 810.0
+cx = 1280.0
+cy = 1258.0
+output = "DP-1"
+placement_height = 1440.0
+placement_width = 2560.0
+rotation = 0.0
+type = "login_box"
+
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+background_color = "surface_container"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_media_controls = true
+show_password_reveal = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = true
+
 [plugins]
 auto_update = "none"
+enabled = ["noctalia/timer"]
