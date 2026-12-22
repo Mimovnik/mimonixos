@@ -33,7 +33,6 @@
     home.packages = [
       systemConfig.packages.codex
       pkgs.bubblewrap
-      pkgs.mcp-nixos
       pkgs.claude-code
     ];
   };
@@ -44,7 +43,6 @@
       package = pkgs.codex;
       addFlag = [
         ["-c" "tui.show_tooltips=false"]
-        ["-c" ''mcp_servers.nixos.command="${pkgs.mcp-nixos}/bin/mcp-nixos"'']
         ["-c" ''mcp_servers.linear.url="https://mcp.linear.app/mcp"'']
       ];
     };
