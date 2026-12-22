@@ -27,6 +27,8 @@
       {pkgs, ...}: pkgs
     );
 
+    boot.kernel.sysctl."vm.swappiness" = 0;
+
     # Services
     services.openssh = {
       enable = true;
