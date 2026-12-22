@@ -17,7 +17,7 @@
     };
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -38,7 +38,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -48,7 +48,7 @@
     };
 
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -62,7 +62,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    maccel.url = "github:Gnarus-G/maccel";
+    # TODO: Drop the pin once https://github.com/Gnarus-G/maccel/pull/129 merges.
+    # NixOS 26.11 needs modules_install to generate maccel.ko.cer.
+    maccel.url = "github:Gnarus-G/maccel/0d16625d24f3b8c3d1d82d839599f5bd3be1852c";
 
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
