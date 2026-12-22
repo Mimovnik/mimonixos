@@ -1,4 +1,4 @@
-config_version = 14
+config_version = 20
 
 [theme]
 source = "builtin"
@@ -25,6 +25,8 @@ open_near_click_control_center = true
 open_near_click_session = true
 
 [shell.launcher]
+category_icons_only = true
+layout = "simple"
 categories = true
 app_grid = false
 sort_by_usage = true
@@ -46,10 +48,21 @@ end = [
   "network",
   "battery",
   "volume",
-  "sysmon",
+  "group:g1",
   "control-center",
 ]
 margin_ends = 0
+
+[[bar.default.capsule_group]]
+accordion = false
+accordion_direction = "end"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g1"
+members = ["sysmon", "ram"]
+opacity = 1.0
+padding = 6.0
 
 [widget.launcher]
 glyph = "rocket"
@@ -109,7 +122,12 @@ type = "sysmon"
 stat = "cpu_temp"
 font_family = "monospace"
 
+[widget.sysmon]
+show_cpu_cores = true
+show_value = false
+
 [widget.ram]
+show_value = false
 type = "sysmon"
 stat = "ram_used"
 font_family = "monospace"
@@ -132,6 +150,9 @@ background_opacity = 1.0
 enabled = true
 position = "top_right"
 background_opacity = 1.0
+
+[osd.kinds]
+media = false
 
 [audio]
 enable_overdrive = false
@@ -176,8 +197,15 @@ warning_threshold = 10
 
 [control_center]
 hidden_tabs = ["media", "weather", "calendar", "notifications", "screen-time"]
+sidebar = "full"
 sidebar_section = "none"
 width = 600
+shortcuts = [
+  { type = "wifi" },
+  { type = "bluetooth" },
+  { type = "nightlight" },
+  { type = "notification" },
+]
 
 [idle]
 behavior_order = ["lock", "screen-off", "lock-and-suspend"]
@@ -224,7 +252,7 @@ rotation = 0.0
 type = "login_box"
 
 [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-background_color = "surface_variant"
+background_color = "surface_container"
 background_opacity = 0.88
 background_radius = 12.0
 center_password_text = false
