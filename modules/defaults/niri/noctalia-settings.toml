@@ -1,0 +1,271 @@
+config_version = 14
+
+[theme]
+source = "builtin"
+builtin = "Ayu"
+mode = "dark"
+community_palette = "Cyberpunk"
+wallpaper_scheme = "m3-content"
+
+[shell]
+polkit_agent = true
+telemetry_enabled = false
+clipboard_enabled = false
+avatar_path = "~/.face"
+time_format = "{:%H:%M}"
+niri_overview_type_to_launch_enabled = true
+
+[shell.panel]
+launcher_placement = "floating"
+launcher_position = "center"
+control_center_placement = "attached"
+session_placement = "floating"
+session_position = "center"
+open_near_click_control_center = true
+open_near_click_session = true
+
+[shell.launcher]
+categories = true
+app_grid = false
+sort_by_usage = true
+
+[bar.default]
+position = "top"
+auto_hide = false
+background_opacity = 0.93
+border_width = 0.0
+padding = 2
+widget_spacing = 4
+capsule = true
+start = ["launcher", "workspaces", "media"]
+center = ["clock"]
+end = [
+  "tray",
+  "notifications",
+  "bluetooth",
+  "network",
+  "battery",
+  "volume",
+  "sysmon",
+  "control-center",
+]
+margin_ends = 0
+
+[widget.launcher]
+glyph = "rocket"
+color = "primary"
+
+[widget.workspaces]
+show_labels = true
+label_source = "name"
+max_label_chars = 7
+labels_only_when_occupied = false
+hide_when_empty = true
+pill_scale = 1.0
+focused_color = "primary"
+occupied_color = "secondary"
+empty_color = "secondary"
+
+[widget.media]
+artist_first = false
+hide_when_no_media = true
+max_length = 145
+title_scroll = "on_hover"
+show_progress = true
+
+[widget.clock]
+font_family = "Noto Sans Mono"
+format = "{:%H:%M:%S}"
+vertical_format = "{:%H %M - %d %m}"
+tooltip_format = "{:%H:%M %a, %b %d}"
+
+[widget.tray]
+drawer = true
+hide_passive = false
+
+[widget.notifications]
+hide_when_no_unread = false
+
+[widget.battery]
+display_mode = "graphic"
+
+[widget.volume]
+show_label = true
+
+[widget.control-center]
+glyph = "adjustments"
+
+[system.monitor]
+enabled = true
+cpu_poll_seconds = 1
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+font_family = "monospace"
+
+[widget.temp]
+type = "sysmon"
+stat = "cpu_temp"
+font_family = "monospace"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_used"
+font_family = "monospace"
+
+[location]
+auto_locate = false
+address = "Gdansk"
+
+[weather]
+enabled = true
+unit = "metric"
+
+[notification]
+enable_daemon = true
+position = "top_right"
+layer = "overlay"
+background_opacity = 1.0
+
+[osd]
+enabled = true
+position = "top_right"
+background_opacity = 1.0
+
+[audio]
+enable_overdrive = false
+enable_sounds = false
+
+[brightness]
+enable_ddcutil = false
+
+[dock]
+enabled = false
+
+[desktop_widgets]
+enabled = false
+
+[wallpaper]
+enabled = false
+
+[lockscreen]
+enabled = true
+lock_before_suspend = true
+fingerprint = true
+blur_intensity = 0.4999999888241291
+tint_intensity = 0.0
+blurred_desktop = true
+
+[shell.session]
+grid = false
+show_shortcuts = true
+actions = [
+  { action = "shutdown", shortcut = "1", countdown_seconds = 10 },
+  { action = "reboot", shortcut = "2", countdown_seconds = 10 },
+  { action = "suspend", shortcut = "3", countdown_seconds = 10 },
+  { action = "lock", shortcut = "4", countdown_seconds = 10 },
+  { action = "logout", shortcut = "5", countdown_seconds = 10 },
+]
+
+[battery]
+warning_threshold = 15
+
+[battery.device."/org/freedesktop/UPower/devices/headset_dev_00_16_94_23_FC_AD"]
+warning_threshold = 10
+
+[control_center]
+hidden_tabs = ["media", "weather", "calendar", "notifications", "screen-time"]
+sidebar_section = "none"
+width = 600
+
+[idle]
+behavior_order = ["lock", "screen-off", "lock-and-suspend"]
+pre_action_fade_seconds = 0
+
+[idle.behavior.lock]
+action = "lock"
+enabled = true
+timeout = 1800.0
+
+[idle.behavior.lock-and-suspend]
+action = "lock_and_suspend"
+enabled = false
+timeout = 900.0
+
+[idle.behavior.screen-off]
+action = "screen_off"
+enabled = false
+timeout = 660.0
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+  "lockscreen-login-box@eDP-1",
+  "lockscreen-widget-0000000000000001",
+  "lockscreen-widget-0000000000000002",
+]
+
+[lockscreen_widgets.grid]
+cell_size = 16
+major_interval = 4
+visible = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+box_height = 196.0
+box_width = 810.0
+cx = 768.0
+cy = 768.0
+output = "eDP-1"
+placement_height = 1024.0
+placement_width = 1536.0
+rotation = 0.0
+type = "login_box"
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+background_color = "surface_variant"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = false
+show_login_button = true
+show_media = false
+show_session_buttons = true
+show_unlock_hint = false
+show_weather = true
+
+[lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+box_height = 240.0
+box_width = 400.0
+cx = 768.0
+cy = 232.0
+output = "eDP-1"
+placement_height = 1024.0
+placement_width = 1536.0
+rotation = 0.0
+type = "clock"
+
+[lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+background = false
+
+[lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+box_height = 0.0
+box_width = 0.0
+cx = 755.0
+cy = 544.0
+output = "eDP-1"
+placement_height = 1024.0
+placement_width = 1536.0
+rotation = 0.0
+type = "media_player"
+
+[lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+hide_when_no_media = true
+
+[plugins]
+auto_update = "none"

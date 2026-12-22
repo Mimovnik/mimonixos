@@ -116,7 +116,7 @@
         };
       };
 
-      systemd.user.services.noctalia-shell = {
+      systemd.user.services.noctalia = {
         description = "Noctalia shell";
         wantedBy = ["graphical-session.target"];
         partOf = ["graphical-session.target"];
@@ -136,7 +136,7 @@
         ];
 
         serviceConfig = {
-          ExecStart = lib.getExe systemConfig.packages.noctalia-shell;
+          ExecStart = lib.getExe systemConfig.packages.noctalia;
           Restart = "on-failure";
           RestartSec = "2s";
         };
@@ -229,21 +229,9 @@
       fi
     '';
 
-    noctalia = "${noctalia-shell}/bin/noctalia-shell";
-    noctalia-shell = inputs.nix-wrapper-modules.wrappers.noctalia-shell.wrap {
+    noctalia = inputs.nix-wrapper-modules.wrappers.noctalia.wrap {
       inherit pkgs;
-
-      # , noctalia-shell ipc call state all | jq .settings > noctalia-settings.json
-      settings = lib.fromJSON (lib.readFile ./noctalia-settings.json);
-      colors = lib.fromJSON (lib.readFile ./noctalia-colors.json);
-      preInstalledPlugins.polkit-agent = {
-        src = "${inputs.noctalia-plugins}/polkit-agent";
-        sourceUrl = "https://github.com/noctalia-dev/noctalia-plugins";
-      };
-      preInstalledPlugins.timer = {
-        src = "${inputs.noctalia-plugins}/timer";
-        sourceUrl = "https://github.com/noctalia-dev/noctalia-plugins";
-      };
+      settings = builtins.fromTOML (builtins.readFile ./noctalia-settings.toml);
     };
 
     niri = inputs.nix-wrapper-modules.wrappers.niri.wrap {
@@ -386,23 +374,23 @@
 
 
             Mod+T hotkey-overlay-title="Open a Terminal" { spawn "${lib.getExe open-terminal}"; }
-            Mod+D hotkey-overlay-title="Run an Application" { spawn "${noctalia}" "ipc" "call" "launcher" "toggle"; }
+            Mod+D hotkey-overlay-title="Run an Application" { spawn "${lib.getExe noctalia}" "msg" "panel-toggle" "launcher"; }
             Mod+Shift+O repeat=false { toggle-overview; }
 
-            XF86AudioPlay { spawn "${noctalia}" "ipc" "call" "media" "playPause"; }
-            XF86AudioStop { spawn "${noctalia}" "ipc" "call" "media" "stop"; }
-            XF86AudioNext { spawn "${noctalia}" "ipc" "call" "media" "next"; }
-            XF86AudioPrev { spawn "${noctalia}" "ipc" "call" "media" "previous"; }
-            XF86AudioForward { spawn "${noctalia}" "ipc" "call" "media" "seekRelative" "10"; }
-            XF86AudioRewind { spawn "${noctalia}" "ipc" "call" "media" "seekRelative" "-10"; }
+            XF86AudioPlay { spawn "${lib.getExe noctalia}" "msg" "media" "toggle"; }
+            XF86AudioStop { spawn "${lib.getExe noctalia}" "msg" "media" "stop"; }
+            XF86AudioNext { spawn "${lib.getExe noctalia}" "msg" "media" "next"; }
+            XF86AudioPrev { spawn "${lib.getExe noctalia}" "msg" "media" "previous"; }
+            XF86AudioForward { spawn "${lib.getExe pkgs.playerctl}" "position" "10+"; }
+            XF86AudioRewind { spawn "${lib.getExe pkgs.playerctl}" "position" "10-"; }
 
-            XF86AudioRaiseVolume { spawn "${noctalia}" "ipc" "call" "volume" "increase"; }
-            XF86AudioLowerVolume { spawn "${noctalia}" "ipc" "call" "volume" "decrease"; }
-            XF86AudioMute { spawn "${noctalia}" "ipc" "call" "volume" "muteOutput"; }
-            XF86AudioMicMute { spawn "${noctalia}" "ipc" "call" "volume" "muteInput"; }
+            XF86AudioRaiseVolume { spawn "${lib.getExe noctalia}" "msg" "volume-up"; }
+            XF86AudioLowerVolume { spawn "${lib.getExe noctalia}" "msg" "volume-down"; }
+            XF86AudioMute { spawn "${lib.getExe noctalia}" "msg" "volume-mute"; }
+            XF86AudioMicMute { spawn "${lib.getExe noctalia}" "msg" "mic-mute"; }
 
-            XF86MonBrightnessUp { spawn "${noctalia}" "ipc" "call" "brightness" "increase"; }
-            XF86MonBrightnessDown { spawn "${noctalia}" "ipc" "call" "brightness" "decrease"; }
+            XF86MonBrightnessUp { spawn "${lib.getExe noctalia}" "msg" "brightness-up"; }
+            XF86MonBrightnessDown { spawn "${lib.getExe noctalia}" "msg" "brightness-down"; }
 
             Print { screenshot; }
             Alt+Print { screenshot-window; }
@@ -477,13 +465,13 @@
             Mod+Ctrl+Shift+R { switch-preset-window-height; }
             Mod+Ctrl+R { reset-window-height; }
 
-            Mod+Shift+E hotkey-overlay-title="Session Menu" { spawn "${noctalia}" "ipc" "call" "sessionMenu" "toggle"; }
+            Mod+Shift+E hotkey-overlay-title="Session Menu" { spawn "${lib.getExe noctalia}" "msg" "panel-toggle" "session"; }
         }
       '';
     };
   in
     lib.optionalAttrs isX86Linux {
-      packages.noctalia-shell = noctalia-shell;
+      packages.noctalia = noctalia;
       packages.niri = niri;
     };
 }
