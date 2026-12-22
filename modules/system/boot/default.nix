@@ -1,6 +1,12 @@
 {
   flake.nixosModules.systemBoot = {
+    lib,
+    pkgs,
+    ...
+  }: {
     boot = {
+      kernelPackages = lib.mkDefault pkgs.linuxPackages_7_3;
+
       loader = {
         systemd-boot.enable = true;
         efi.canTouchEfiVariables = true;
