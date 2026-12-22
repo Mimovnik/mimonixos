@@ -33,7 +33,10 @@ in {
       {
         hardware.enableRedistributableFirmware = true;
         networking.networkmanager.wifi.powersave = false;
-        services.tlp.settings.WIFI_PWR_ON_BAT = "off";
+        services.tlp.settings = {
+          TLP_PROFILE_BAT = "SAV";
+          WIFI_PWR_ON_BAT = "off";
+        };
         services.upower.enable = true;
         security.pam.services.sudo.fprintAuth = false;
 
@@ -50,6 +53,7 @@ in {
 
           extraConfig = ''
             output "eDP-1" {
+                mode "2880x1920@60"
                 scale 1.875
                 variable-refresh-rate on-demand=true
             }
@@ -66,6 +70,7 @@ in {
             config = ''
               output "eDP-1" {
                   enable
+                  mode 2880x1920@60Hz
                   position 0,0
                   scale 1.875
               }
