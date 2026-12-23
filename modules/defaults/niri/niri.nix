@@ -147,6 +147,7 @@
         pkgs.bibata-cursors
         pkgs.kanshi
         pkgs.wl-mirror
+        pkgs.wl-clipboard
         pkgs.xwayland-satellite
         pkgs.tuigreet
       ];
