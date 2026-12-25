@@ -226,16 +226,16 @@ pre_action_fade_seconds = 0
 [idle.behavior.lock]
 action = "lock"
 enabled = true
-timeout = 1800.0
+timeout = 600.0
 
 [idle.behavior.lock-and-suspend]
 action = "lock_and_suspend"
-enabled = false
-timeout = 900.0
+enabled = true
+timeout = 1800.0
 
 [idle.behavior.screen-off]
 action = "screen_off"
-enabled = false
+enabled = true
 timeout = 660.0
 
 [lockscreen_widgets]
@@ -276,6 +276,8 @@ show_caps_lock = true
 show_keyboard_layout = false
 show_login_button = true
 show_media = false
+show_media_controls = true
+show_password_reveal = true
 show_session_buttons = true
 show_unlock_hint = false
 show_weather = true
