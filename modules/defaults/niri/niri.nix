@@ -235,6 +235,8 @@
       settings = builtins.fromTOML (builtins.readFile ./noctalia-settings.toml);
     };
 
+    gtk-launch = lib.getExe' pkgs.gtk3 "gtk-launch";
+
     niri = inputs.nix-wrapper-modules.wrappers.niri.wrap {
       inherit pkgs;
 
@@ -300,9 +302,9 @@
         }
 
         spawn-sh-at-startup "${lib.getExe' pkgs.systemd "systemctl"} --user import-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_ID XDG_SESSION_TYPE NIRI_SOCKET PATH XDG_DATA_DIRS"
-        spawn-sh-at-startup "sleep 2 && ${lib.getExe pkgs.brave}"
-        spawn-sh-at-startup "sleep 2 && ${lib.getExe pkgs.signal-desktop}"
-        spawn-sh-at-startup "sleep 2 && discord"
+        spawn-sh-at-startup "sleep 2 && ${gtk-launch} brave-browser"
+        spawn-sh-at-startup "sleep 2 && ${gtk-launch} signal"
+        spawn-sh-at-startup "sleep 2 && ${gtk-launch} discord"
 
         xwayland-satellite {
             path "${lib.getExe pkgs.xwayland-satellite}"
