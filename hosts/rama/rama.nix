@@ -85,7 +85,7 @@ in {
     pkgs = withSystem system ({pkgs, ...}: pkgs);
 
     extraSpecialArgs = {
-      inherit system username;
+      inherit system hostname username;
     };
 
     modules = [

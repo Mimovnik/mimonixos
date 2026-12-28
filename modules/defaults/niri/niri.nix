@@ -302,7 +302,7 @@
         spawn-sh-at-startup "${lib.getExe' pkgs.systemd "systemctl"} --user import-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_ID XDG_SESSION_TYPE NIRI_SOCKET PATH XDG_DATA_DIRS"
         spawn-sh-at-startup "sleep 2 && ${lib.getExe pkgs.brave}"
         spawn-sh-at-startup "sleep 2 && ${lib.getExe pkgs.signal-desktop}"
-        spawn-sh-at-startup "sleep 2 && ${lib.getExe pkgs.discord}"
+        spawn-sh-at-startup "sleep 2 && discord"
 
         xwayland-satellite {
             path "${lib.getExe pkgs.xwayland-satellite}"

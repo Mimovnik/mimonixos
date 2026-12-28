@@ -1,5 +1,9 @@
 {
-  flake.homeModules.homeDesktopApps = {pkgs, ...}: {
+  flake.homeModules.homeDesktopApps = {
+    pkgs,
+    specialArgs,
+    ...
+  }: {
     imports = [
       ./_webapps.nix
       ./_xdg-entries.nix
@@ -29,7 +33,15 @@
       obs-studio
       firefox
       kdePackages.kdenlive
-      unstable.discord
+      # Avoid green outgoing video on rama's Intel Arc GPU.
+      (
+        if (specialArgs.hostname or null) == "rama"
+        then
+          unstable.discord.overrideAttrs (old: {
+            extraBwrapArgs = (old.extraBwrapArgs or []) ++ ["--setenv INTEL_DEBUG noccs"];
+          })
+        else unstable.discord
+      )
       brave
       unstable.signal-desktop
       element-desktop
