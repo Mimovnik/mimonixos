@@ -137,6 +137,13 @@
 
         serviceConfig = {
           ExecStart = lib.getExe systemConfig.packages.noctalia;
+          ExecStartPost = pkgs.writeShellScript "noctalia-enable-dnd" ''
+            for attempt in {1..20}; do
+              ${lib.getExe systemConfig.packages.noctalia} msg notification-dnd-set on 2>/dev/null && exit 0
+              sleep 0.25
+            done
+            echo "Could not enable Noctalia Do Not Disturb" >&2
+          '';
           Restart = "on-failure";
           RestartSec = "2s";
         };

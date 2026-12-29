@@ -150,6 +150,7 @@ unit = "metric"
 
 [notification]
 enable_daemon = true
+history_retention_hours = 1
 position = "top_right"
 layer = "overlay"
 background_opacity = 1.0
@@ -180,6 +181,7 @@ enabled = false
 
 [lockscreen]
 enabled = true
+dnd = true
 lock_before_suspend = true
 fingerprint = true
 blur_intensity = 0.4999999888241291
